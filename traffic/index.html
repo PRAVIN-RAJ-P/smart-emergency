@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Emergency Network</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #101828;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            width: 100%;
+            height: 72px;
+            background: #071426;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1d3048;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .logo-text {
+            line-height: 16px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #e4eaf2;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #54e6ff;
+        }
+
+        .register-btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: linear-gradient(90deg, #23a7ff, #67d8ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(35, 167, 255, 0.55);
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(35, 167, 255, 0.8);
+        }
+
+        /* =========================
+           PAGE SECTIONS
+        ========================= */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: calc(100vh - 72px);
+            background: #071426;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #0b7cff;
+            filter: blur(180px);
+            opacity: 0.13;
+            right: 10%;
+            top: 10%;
+        }
+
+        .hero-content {
+            width: 50%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.08;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            color: #62e7ff;
+        }
+
+        .hero-content p {
+            max-width: 580px;
+            color: #c5d0df;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .hero-btn {
+            padding: 15px 25px;
+            background: white;
+            color: #071426;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255,255,255,0.25);
+        }
+
+        .hero-btn:hover {
+            background: #66e8ff;
+        }
+
+        /* =========================
+           AMBULANCE ILLUSTRATION
+        ========================= */
+
+        .hero-visual {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .ambulance {
+            width: 360px;
+            height: 190px;
+            background: white;
+            border-radius: 20px 40px 25px 25px;
+            position: relative;
+            transform: rotate(-5deg);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+        }
+
+        .ambulance::before {
+            content: "";
+            position: absolute;
+            right: -75px;
+            top: 50px;
+            width: 90px;
+            height: 110px;
+            background: white;
+            border-radius: 5px 35px 15px 5px;
+        }
+
+        .ambulance-body {
+            position: absolute;
+            left: 45px;
+            top: 20px;
+            width: 90px;
+            height: 80px;
+            border: 4px solid #182b43;
+            border-radius: 8px;
+        }
+
+        .ambulance-window {
+            position: absolute;
+            right: 20px;
+            top: 18px;
+            width: 80px;
+            height: 55px;
+            background: #92d5ed;
+            border: 4px solid #182b43;
+            transform: skew(-10deg);
+        }
+
+        .cross {
+            position: absolute;
+            left: 82px;
+            top: 40px;
+            color: #e53935;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .wheel {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #15263a;
+            border-radius: 50%;
+            bottom: -25px;
+            border: 10px solid #344961;
+        }
+
+        .wheel.one {
+            left: 50px;
+        }
+
+        .wheel.two {
+            right: 35px;
+        }
+
+        .emergency-light {
+            position: absolute;
+            left: 125px;
+            top: -24px;
+            width: 60px;
+            height: 25px;
+            background: #ff4040;
+            border-radius: 7px 7px 2px 2px;
+            box-shadow: 0 0 20px #ff3030;
+        }
+
+        .signal {
+            position: absolute;
+            border: 2px solid #79ff39;
+            border-radius: 10px;
+            padding: 13px;
+            color: #8dff51;
+            font-size: 24px;
+            background: rgba(7,20,38,0.7);
+            box-shadow: 0 0 15px rgba(100,255,50,0.2);
+        }
+
+        .signal.one {
+            right: 15%;
+            top: 20%;
+        }
+
+        .signal.two {
+            right: 5%;
+            bottom: 18%;
+        }
+
+        .signal.three {
+            left: 5%;
+            bottom: 18%;
+        }
+
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .dashboard-page {
+            min-height: calc(100vh - 72px);
+            background: #eef3f7;
+            padding: 60px 8%;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-title h1 {
+            font-size: 38px;
+            color: #071426;
+        }
+
+        .dashboard-title p {
+            margin-top: 8px;
+            color: #667085;
+        }
+
+        .hospital-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 35px rgba(16,24,40,0.12);
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .input-group input:focus {
+            border-color: #23a7ff;
+            box-shadow: 0 0 0 3px rgba(35,167,255,0.1);
+        }
+
+        /* Resource cards */
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .resource-card {
+            background: #f8fafc;
+            border: 1px solid #dfe5ec;
+            border-radius: 8px;
+            padding: 22px;
+            position: relative;
+        }
+
+        .resource-card.large {
+            grid-column: 1 / -1;
+        }
+
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .resource-name {
+            font-size: 14px;
+            color: #344054;
+            font-weight: bold;
+        }
+
+        .resource-icon {
+            font-size: 25px;
+        }
+
+        .resource-value {
+            font-size: 34px;
+            font-weight: bold;
+            color: #152d50;
+        }
+
+        .resource-status {
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .green {
+            color: #0ca678;
+        }
+
+        /* Doctor toggle */
+
+        .doctor-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle {
+            width: 52px;
+            height: 28px;
+            background: #12b76a;
+            border-radius: 20px;
+            padding: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle.off {
+            background: #98a2b3;
+        }
+
+        .toggle-circle {
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle.off .toggle-circle {
+            transform: translateX(24px);
+        }
+
+        /* Update button */
+
+        .update-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 17px;
+            border: none;
+            border-radius: 8px;
+            background: #76ff00;
+            color: #071426;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(118,255,0,0.4);
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(118,255,0,0.6);
+        }
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .features {
+            padding: 80px 8%;
+            background: white;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            padding: 30px;
+            border-radius: 12px;
+            background: #f7f9fc;
+            border: 1px solid #e4e7ec;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            animation: modalOpen 0.25s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .close {
+            border: none;
+            background: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0d5dd;
+            border-radius: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #071426;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           TOAST
+        ========================= */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #071426;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            .hero-content,
+            .hero-visual {
+                width: 100%;
+            }
+
+            .hero-content {
+                margin-bottom: 60px;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-visual {
+                transform: scale(0.75);
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-card.large {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .logo-text {
+                font-size: 11px;
+            }
+
+            .register-btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .dashboard-page {
+                padding: 35px 5%;
+            }
+
+            .hospital-card {
+                padding: 20px;
+            }
+
+            .dashboard-title h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <header class="navbar">
+
+        <div class="logo" onclick="showPage('home')">
+            <div class="logo-icon">🚑</div>
+
+            <div class="logo-text">
+                <span>Smart</span>
+                <span>Emergency</span>
+                <span>Network</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a onclick="showPage('home')">Features</a>
+            <a onclick="showPage('dashboard')">Solutions</a>
+            <a onclick="scrollToFeatures()">Partners</a>
+
+            <button class="register-btn" onclick="openModal()">
+                [ Register Hospital ]
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HOME PAGE
+    ========================= -->
+
+    <main id="home" class="page active">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Saving Lives with
+                    <span>Real-Time</span>
+                    Smart Clearance &
+                    Bed Tracking
+                </h1>
+
+                <p>
+                    Connecting emergency ambulances directly to city
+                    traffic signals and tracking real-time hospital
+                    resource availability during the golden hour.
+                </p>
+
+                <button class="hero-btn" onclick="openModal()">
+                    [ Register Hospital ]
+                </button>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="signal one">🚨</div>
+                <div class="signal two">🛏️</div>
+                <div class="signal three">💓</div>
+
+                <div class="ambulance">
+
+                    <div class="emergency-light"></div>
+
+                    <div class="ambulance-body"></div>
+
+                    <div class="ambulance-window"></div>
+
+                    <div class="cross">+</div>
+
+                    <div class="wheel one"></div>
+                    <div class="wheel two"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features" id="features">
+
+            <h2>Smart Emergency Solutions</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature">
+
+                    <div class="feature-icon">🚦</div>
+
+                    <h3>Smart Clearance</h3>
+
+                    <p>
+                        Emergency ambulances can communicate
+                        with traffic signals to create a faster route.
+                    </p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">🏥</div>
+
+                    <h3>Live Hospital Data</h3>
+
+                    <p>
+                        Hospitals can update beds, ICU units,
+                        ventilators and emergency doctors in real time.
+                    </p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">📡</div>
+
+                    <h3>Real-Time Tracking</h3>
+
+                    <p>
+                        Emergency teams receive current resource
+                        availability before reaching the hospital.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         DASHBOARD PAGE
+    ========================= -->
+
+    <main id="dashboard" class="page">
+
+        <section class="dashboard-page">
+
+            <div class="dashboard-wrapper">
+
+                <div class="dashboard-title">
+
+                    <h1>
+                        Hospital Live Resource Tracker
+                    </h1>
+
+                    <p>
+                        Monitor emergency resources in real time
+                    </p>
+
+                </div>
+
+
+                <div class="hospital-card">
+
+                    <!-- Hospital -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Hospital Name
+                        </label>
+
+                        <input
+                            id="hospitalName"
+                            type="text"
+                            value="City General Medical Center"
+                            placeholder="Enter hospital name"
+                        >
+
+                    </div>
+
+
+                    <!-- Resources -->
+
+                    <div class="resource-grid">
+
+                        <!-- Beds -->
+
+                        <div class="resource-card large">
+
+                            <div class="resource-header">
+
+                                <div class="resource-name">
+                                    Bed Availability
+                                </div>
+
+                                <div class="resource-icon">
+                                    🛏️
+                                </div>
+
+                            </div>
+
+                            <span
+                                id="bedValue"
+                                class="resource-value"
+                            >
+                                24
+                            </span>
+
+                            <span class="resource-status">
+                                Available
+                            </span>
+
+                        </div>
+
+
+                        <!-- ICU -->
+
+                        <div class="resource-card">
+
+                            <div class="resource-header">
+
+                                <div class="resource-name">
+                                    ICU Availability
+                                </div>
+
+                                <div class="resource-icon">
+                                    🏥
+                                </div>
+
+                            </div>
+
+                            <span
+                                id="icuValue"
+                                class="resource-value green"
+                            >
+                                08
+                            </span>
+
+                            <span class="resource-status">
+                                Beds Open
+                            </span>
+
+                        </div>
+
+
+                        <!-- Ventilator -->
+
+                        <div class="resource-card">
+
+                            <div class="resource-header">
+
+                                <div class="resource-name">
+                                    Ventilator Availability
+                                </div>
+
+                                <div class="resource-icon">
+                                    🫁
+                                </div>
+
+                            </div>
+
+                            <span
+                                id="ventilatorValue"
+                                class="resource-value green"
+                            >
+                                03
+                            </span>
+
+                            <span class="resource-status">
+                                Units Available
+                            </span>
+
+                        </div>
+
+
+                        <!-- Doctor -->
+
+                        <div class="resource-card large">
+
+                            <div class="doctor-row">
+
+                                <div>
+
+                                    <div class="resource-name">
+                                        Emergency Doctor Availability
+                                    </div>
+
+                                    <div
+                                        id="doctorStatus"
+                                        class="resource-status green"
+                                        style="margin-top:10px;"
+                                    >
+                                        ● Available
+                                    </div>
+
+                                </div>
+
+
+                                <div
+                                    id="doctorToggle"
+                                    class="toggle"
+                                    onclick="toggleDoctor()"
+                                >
+
+                                    <div class="toggle-circle"></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Update -->
+
+                    <button
+                        class="update-btn"
+                        onclick="updateAvailability()"
+                    >
+                        [ ⟳ UPDATE LIVE AVAILABILITY ]
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         REGISTER MODAL
+    ========================= -->
+
+    <div
+        id="registerModal"
+        class="modal"
+        onclick="closeOutside(event)"
+    >
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <h2>
+                    Register Hospital
+                </h2>
+
+                <button
+                    class="close"
+                    onclick="closeModal()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form onsubmit="registerHospital(event)">
+
+                <div class="form-group">
+
+                    <label>
+                        Hospital Name
+                    </label>
+
+                    <input
+                        id="registerHospitalName"
+                        type="text"
+                        placeholder="Enter hospital name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Hospital Email
+                    </label>
+
+                    <input
+                        type="email"
+                        placeholder="hospital@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        placeholder="+91 XXXXX XXXXX"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Available Beds
+                    </label>
+
+                    <input
+                        id="registerBeds"
+                        type="number"
+                        value="24"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    class="submit-btn"
+                    type="submit"
+                >
+                    Register Hospital
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================= -->
+
+    <div
+        id="toast"
+        class="toast"
+    >
+        Availability updated successfully!
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* -------------------------
+           PAGE NAVIGATION
+        ------------------------- */
+
+        function showPage(pageName) {
+
+            document
+                .querySelectorAll(".page")
+                .forEach(page => {
+                    page.classList.remove("active");
+                });
+
+            document
+                .getElementById(pageName)
+                .classList.add("active");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        /* -------------------------
+           FEATURES SCROLL
+        ------------------------- */
+
+        function scrollToFeatures() {
+
+            showPage("home");
+
+            setTimeout(() => {
+
+                document
+                    .getElementById("features")
+                    .scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+            }, 100);
+
+        }
+
+
+        /* -------------------------
+           REGISTER MODAL
+        ------------------------- */
+
+        function openModal() {
+
+            document
+                .getElementById("registerModal")
+                .classList.add("show");
+
+        }
+
+
+        function closeModal() {
+
+            document
+                .getElementById("registerModal")
+                .classList.remove("show");
+
+        }
+
+
+        function closeOutside(event) {
+
+            if (
+                event.target.id === "registerModal"
+            ) {
+                closeModal();
+            }
+
+        }
+
+
+        /* -------------------------
+           REGISTER HOSPITAL
+        ------------------------- */
+
+        function registerHospital(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById(
+                    "registerHospitalName"
+                ).value;
+
+            const beds =
+                document.getElementById(
+                    "registerBeds"
+                ).value;
+
+
+            document.getElementById(
+                "hospitalName"
+            ).value = name;
+
+            document.getElementById(
+                "bedValue"
+            ).textContent =
+                String(beds).padStart(2, "0");
+
+
+            closeModal();
+
+            showPage("dashboard");
+
+            showToast(
+                "Hospital registered successfully!"
+            );
+
+        }
+
+
+        /* -------------------------
+           DOCTOR TOGGLE
+        ------------------------- */
+
+        let doctorAvailable = true;
+
+
+        function toggleDoctor() {
+
+            doctorAvailable =
+                !doctorAvailable;
+
+            const toggle =
+                document.getElementById(
+                    "doctorToggle"
+                );
+
+            const status =
+                document.getElementById(
+                    "doctorStatus"
+                );
+
+
+            if (doctorAvailable) {
+
+                toggle.classList.remove("off");
+
+                status.textContent =
+                    "● Available";
+
+                status.classList.add("green");
+
+            } else {
+
+                toggle.classList.add("off");
+
+                status.textContent =
+                    "● Not Available";
+
+                status.classList.remove("green");
+
+            }
+
+        }
+
+
+        /* -------------------------
+           UPDATE AVAILABILITY
+        ------------------------- */
+
+        function updateAvailability() {
+
+            const bedElement =
+                document.getElementById(
+                    "bedValue"
+                );
+
+            const icuElement =
+                document.getElementById(
+                    "icuValue"
+                );
+
+            const ventilatorElement =
+                document.getElementById(
+                    "ventilatorValue"
+                );
+
+
+            let beds =
+                parseInt(
+                    bedElement.textContent
+                );
+
+            let icu =
+                parseInt(
+                    icuElement.textContent
+                );
+
+            let ventilators =
+                parseInt(
+                    ventilatorElement.textContent
+                );
+
+
+            /*
+                Demo live update.
+
+                In a real application these values
+                would come from your backend/API.
+            */
+
+            beds =
+                Math.max(
+                    0,
+                    beds + Math.floor(
+                        Math.random() * 5
+                    ) - 2
+                );
+
+            icu =
+                Math.max(
+                    0,
+                    icu + Math.floor(
+                        Math.random() * 3
+                    ) - 1
+                );
+
+            ventilators =
+                Math.max(
+                    0,
+                    ventilators + Math.floor(
+                        Math.random() * 3
+                    ) - 1
+                );
+
+
+            bedElement.textContent =
+                String(beds).padStart(2, "0");
+
+            icuElement.textContent =
+                String(icu).padStart(2, "0");
+
+            ventilatorElement.textContent =
+                String(ventilators).padStart(2, "0");
+
+
+            showToast(
+                "Live availability updated!"
+            );
+
+        }
+
+
+        /* -------------------------
+           TOAST MESSAGE
+        ------------------------- */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById(
+                    "toast"
+                );
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+
+            setTimeout(() => {
+
+                toast.classList.remove("show");
+
+            }, 2500);
+
+        }
+
+
+        /* -------------------------
+           ESC KEY MODAL CLOSE
+        ------------------------- */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
